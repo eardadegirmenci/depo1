@@ -1,122 +1,81 @@
-package nursen;
-
-import java.util.Iterator;
-import java.util.Scanner;
+package hafta12;
 
 public class Fonksiyon {
 
 	public static void MenuGoruntule() {
-		System.out.println("1-Listele\n2-arama\n3-Düzeltme\n4-ortlamalar\n5-Borçlular\n6-Enb Maaş\n7-Çıkış");
-
+		System.out.println("1-Listeleme\n2-İSim arama\n3-Düzeltme\n4-İsim ve Ücret,5-Ortalama");
+		System.out.println("6-En düşük fatura\n7-Çıkış");
 	}
 
-	public static void Listele(String[] ad, int[] maas, int[] kira, int[] elektrik, int[] su, int[] fatura,
-			int[] eldeKalan) {
-		for (int i = 0; i < eldeKalan.length; i++) {
-			System.out.println("İsim : " + ad[i]);
-			System.out.println("Maaş : " + maas[i]);
-			System.out.println("Kira : " + kira[i]);
-			System.out.println("elektrik : " + elektrik[i]);
-			System.out.println("su : " + su[i]);
-			System.out.println("fatura : " + fatura[i]);
-			System.out.println("elde Kalan : " + eldeKalan[i]);
-			System.out.println("-------------------------------");
+	public static void Listeleme(String[] ad, int[] dk, int[] sms, int[] internet, int[] toplamOdeme,
+			int[] odenecekFatura) {
+		for (int i = 0; i < odenecekFatura.length; i++) {
+			System.out.println("Ad : " + ad[i]);
+			System.out.println("Dakika : " + dk[i]);
+			System.out.println("Sms  : " + sms[i]);
+			System.out.println("İnternet  : " + internet[i]);
+			System.out.println("Toplam Fatura  : " + toplamOdeme[i]);
+			System.out.println("Ödenecek Fatura  : " + odenecekFatura[i]);
+			System.out.println("---------------------------------------");
 		}
+
 	}
 
-	public static void Arama(String arananAd, String[] ad, int[] maas, int[] kira, int[] elektrik, int[] su,
-			int[] fatura, int[] eldeKalan) {
-		for (int i = 0; i < eldeKalan.length; i++) {
-			if (arananAd.equalsIgnoreCase(ad[i])) {
-				System.out.println("İsim : " + ad[i]);
-				System.out.println("Maaş : " + maas[i]);
-				System.out.println("Kira : " + kira[i]);
-				System.out.println("elektrik : " + elektrik[i]);
-				System.out.println("su : " + su[i]);
-				System.out.println("fatura : " + fatura[i]);
-				System.out.println("elde Kalan : " + eldeKalan[i]);
-				System.out.println("-------------------------------");
-
+	public static void Arama(String aranacakAd, String[] ad, int[] dk, int[] sms, int[] internet, int[] toplamOdeme,
+			int[] odenecekFatura) {
+		for (int i = 0; i < odenecekFatura.length; i++) {
+			if (aranacakAd.equalsIgnoreCase(ad[i])) {
+				System.out.println("Ad : " + ad[i]);
+				System.out.println("Dakika : " + dk[i]);
+				System.out.println("Sms  : " + sms[i]);
+				System.out.println("İnternet  : " + internet[i]);
+				System.out.println("Toplam Fatura  : " + toplamOdeme[i]);
+				System.out.println("Ödenecek Fatura  : " + odenecekFatura[i]);
 			}
 		}
 
 	}
 
-	public static void Duzeltme(Scanner giris, String duzeltilecekAd, String[] ad, int[] maas, int[] kira,
-			int[] elektrik, int[] su, int[] fatura, int[] eldeKalan) {
-		for (int i = 0; i < eldeKalan.length; i++) {
-			if (duzeltilecekAd.equalsIgnoreCase(ad[i])) {
-				System.out.println("İsim : " + ad[i]);
-				System.out.println("Maaş : " + maas[i]);
-				System.out.println("Kira : " + kira[i]);
-				System.out.println("elektrik : " + elektrik[i]);
-				System.out.println("su : " + su[i]);
-				System.out.println("fatura : " + fatura[i]);
-				System.out.println("elde Kalan : " + eldeKalan[i]);
-				System.out.println("-------------------------------");
-				System.out.print(i + 1 + (". yeni ismi giriniz : "));
-				ad[i] = giris.next();
-				System.out.println("yeni Maaş giriniz : ");
-				maas[i] = giris.nextInt();
-				System.out.println("yeni Kira giriniz : ");
-				kira[i] = giris.nextInt();
-				System.out.println("yeni Elektrik giriniz : ");
-				elektrik[i] = giris.nextInt();
-				System.out.println("yeni Su giriniz : ");
-				su[i] = giris.nextInt();
-				System.out.println("yeni Diğer faturalar toplamı giriniz : ");
-				fatura[i] = giris.nextInt();
-				eldeKalan[i] = maas[i] - (kira[i] + elektrik[i] + su[i] + fatura[i]);
-			}
+	public static void KisaListe(String[] ad, int[] odenecekFatura) {
+		for (int i = 0; i < odenecekFatura.length; i++) {
+			System.out.println("Ad : " + ad[i]);
+			System.out.println("Ödenecek Fatura  : " + odenecekFatura[i]);
+			System.out.println("---------------------------------------");
 		}
-
 	}
 
-	public static int Ortalama(int[] sayilar) {
+	public static void Ortalama(String[] ad, int[] dk, int[] sms, int[] internet, int[] toplamOdeme,
+			int[] odenecekFatura) {
 		int toplam = 0;
-		for (int sayi : sayilar) {
-			toplam += sayi;
+		for (int i : odenecekFatura) {
+			toplam += i;
 		}
-		return toplam / sayilar.length;
-	}
-
-	public static void BorcluListele(String[] ad, int[] maas, int[] kira, int[] elektrik, int[] su, int[] fatura,
-			int[] eldeKalan) {
-		for (int i = 0; i < eldeKalan.length; i++) {
-			if(eldeKalan[i]<0) {
-				System.out.println("İsim : " + ad[i]);
-				System.out.println("Maaş : " + maas[i]);
-				System.out.println("Kira : " + kira[i]);
-				System.out.println("elektrik : " + elektrik[i]);
-				System.out.println("su : " + su[i]);
-				System.out.println("fatura : " + fatura[i]);
-				System.out.println("elde Kalan : " + eldeKalan[i]);
-				System.out.println("-------------------------------");
+		int ort = toplam / ad.length;
+		System.out.println("Ortalama Ödenecek Fatura" + ort);
+		for (int i = 0; i < odenecekFatura.length; i++) {
+			if (odenecekFatura[i] > ort) {
+				System.out.println("Ad : " + ad[i]);
+				System.out.println("Ödenecek Fatura  : " + odenecekFatura[i]);
+				System.out.println("---------------------------------------");
 			}
 		}
-		
+
 	}
 
-	public static void EnbMaas(String[] ad, int[] maas, int[] kira, int[] elektrik, int[] su, int[] fatura,
-			int[] eldeKalan) {
-		int enb=maas[0];
-		for (int i = 1; i < eldeKalan.length; i++) {
-			if(maas[i]>enb) enb=maas[i];
+	public static void EnDusuk(String[] ad, int[] dk, int[] sms, int[] internet, int[] toplamOdeme,
+			int[] odenecekFatura) {
+		int enk = odenecekFatura[0];
+		for (int i = 1; i < odenecekFatura.length; i++) {
+			if (odenecekFatura[i] < enk)
+				enk = odenecekFatura[i];
 		}
-		System.out.println("En büyük maaş : "+enb);
-		for (int i = 0; i < eldeKalan.length; i++) {
-			if(maas[i]==enb) {
-				System.out.println("İsim : " + ad[i]);
-				System.out.println("Maaş : " + maas[i]);
-				System.out.println("Kira : " + kira[i]);
-				System.out.println("elektrik : " + elektrik[i]);
-				System.out.println("su : " + su[i]);
-				System.out.println("fatura : " + fatura[i]);
-				System.out.println("elde Kalan : " + eldeKalan[i]);
-				System.out.println("-------------------------------");
+		for (int i = 0; i < odenecekFatura.length; i++) {
+			if (odenecekFatura[i] == enk) {
+				System.out.println("Ad : " + ad[i]);
+				System.out.println("Ödenecek Fatura  : " + odenecekFatura[i]);
+				System.out.println("---------------------------------------");
 			}
 		}
-		
 	}
 
 }
